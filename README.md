@@ -129,7 +129,7 @@ The independent training script reproduces training and validation only; calibra
 
 ## Current verification
 
-A [17 October 2026 audit](docs/VALIDATION.md) reran training and all notebook code cells on separately obtained Olist data, passed six tests and checked Streamlit single-order scoring. The rerun did **not exactly reproduce the earlier metric tables**; measured differences and the tested scope are documented in that record. Batch CSV downloads now escape spreadsheet-formula-like text.
+A [17 October 2026 audit](docs/VALIDATION.md) reran training and all notebook code cells on separately obtained Olist data, passed six tests and checked Streamlit single-order scoring. The rerun produced validation ROC-AUC **0.6362**, average precision **0.1992**, Brier score **0.1171** and retrospective-test ROC-AUC **0.6903**. These differ from the historical development tables above; the cause has not been isolated. Both runs are retained with their dates and verification context in that record. Batch CSV downloads now escape spreadsheet-formula-like text.
 
 ## Next research and engineering steps
 
@@ -166,3 +166,4 @@ The Olist dataset's CC BY-NC-SA 4.0 terms are separate from the source-code righ
 - [Scikit-learn: model persistence](https://scikit-learn.org/stable/model_persistence.html)
 - [XGBoost](https://xgboost.readthedocs.io/en/stable/)
 - [Streamlit](https://docs.streamlit.io/)
+

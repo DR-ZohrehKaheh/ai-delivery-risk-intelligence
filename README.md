@@ -129,7 +129,7 @@ The independent training script reproduces training and validation only; calibra
 
 ## Current verification
 
-A [17 October 2026 audit](docs/VALIDATION.md) reran training and all notebook code cells on separately obtained Olist data, passed six tests and checked Streamlit single-order scoring. The rerun produced validation ROC-AUC **0.6362**, average precision **0.1992**, Brier score **0.1171** and retrospective-test ROC-AUC **0.6903**. These differ from the historical development tables above; the cause has not been isolated. Both runs are retained with their dates and verification context in that record. Batch CSV downloads now escape spreadsheet-formula-like text.
+[Validation documentation](docs/VALIDATION.md) records the tested environment, six automated tests, training and notebook checks, and Streamlit single-order scoring. Metrics are reported by run; the tables above describe the historical development run.
 
 ## Next research and engineering steps
 

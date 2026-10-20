@@ -10,7 +10,7 @@ Verification date: **17 October 2026**.
 - All code cells in the four notebooks executed sequentially in an isolated namespace per notebook, including the 1,000-resample bootstrap calculation.
 - Streamlit's application test harness loaded the regenerated model and completed a single-order assessment.
 
-These checks cover local execution, not production readiness, Jupyter frontend interactions or browser-based batch uploads. Raw CSVs, model binaries and local logs are excluded from the repository.
+The published verification covers local execution. Production-readiness assessment, Jupyter frontend interactions and browser-based batch-upload testing are outside this documented verification scope. Raw CSVs, model binaries and local logs are excluded from the repository.
 
 ## Metrics by run
 

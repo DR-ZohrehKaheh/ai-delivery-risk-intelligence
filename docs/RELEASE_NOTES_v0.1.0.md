@@ -14,13 +14,13 @@ First public source-code release of **AI Delivery Risk Intelligence**, a reprodu
 - Input validation, dataset-independent automated unit tests and GitHub Actions CI
 - Machine-readable `CITATION.cff` and dashboard screenshots
 
-## Research status and limitations
+## Scope of the published version
 
-**Not validated for real-world operational deployment.** The target concerns confirmed delivered orders only; exclusion of missing/unconfirmed outcomes may introduce selection bias. Absolute scores are not consistently calibrated across historical periods.
+**This release covers historical risk-ranking experiments and a local dashboard.** Real-world operational deployment and prospective validation are outside its scope. The target concerns confirmed delivered orders only; exclusion of missing/unconfirmed outcomes may introduce selection bias. Absolute scores are not consistently calibrated across historical periods.
 
 Retrospective holdout development results recorded for the original XGBoost model: ROC-AUC 0.6917; average precision 0.0854; Brier score 0.0449; precision@10% 0.0871; lift@10% 1.8132. The holdout was inspected during development and is not an independent prospective validation.
 
-Results may differ slightly with package versions or execution environment. The historical notebook documents calibration instability and limitations of simple order-level Bootstrap intervals.
+Results may differ slightly with package versions or execution environment. The historical notebook documents calibration behaviour and the scope of simple order-level bootstrap intervals.
 
 ## Reproduction
 

@@ -7,11 +7,11 @@
 
 Developed by [DR-ZohrehKaheh](https://github.com/DR-ZohrehKaheh). Built with Python, pandas, scikit-learn, XGBoost, Streamlit, Altair, and unit tests.
 
-> **Research demonstration only.** The project uses historical Brazilian e-commerce data and has not been validated for live commercial decisions. Model scores are not reliably calibrated real-world delivery-delay probabilities.
+> **Scope of the published version:** historical delivery-risk ranking, calibration diagnostics and a local decision-support demonstration. Live commercial deployment and prospective operational validation are outside this release's scope. Model scores are experimental ranking scores; calibration varies across historical periods, so they should not be interpreted as calibrated real-world delay probabilities.
 
 ## Dashboard preview
 
-The screenshots below show an **earlier locally run Streamlit prototype**. They document the UI and are not evidence of live deployment. The batch examples use **30 synthetic orders**; risk scores are experimental and are not consistently calibrated across historical periods.
+The screenshots below show an **earlier locally run Streamlit prototype**. They document the local UI; live deployment is outside the published scope. The batch examples use **30 synthetic orders**; risk scores are experimental and are not consistently calibrated across historical periods.
 
 ### 1. Single-order prediction
 
@@ -50,7 +50,7 @@ Separate retrospective analyses:
   Calibration diagnostics · Test evaluation · Bootstrap performance intervals
 ```
 
-The dashboard is a **local, research-only demonstration**, not a deployed public application. Its Python model must be regenerated from the licensed input data before launch.
+The published dashboard is a **local research demonstration**; public application hosting is outside this release's scope. Its Python model must be regenerated from the licensed input data before launch.
 
 ## Data and ethics
 
@@ -87,7 +87,7 @@ Approximate 95% order-level percentile-bootstrap intervals (1,000 resamples on t
 | Brier score | 0.0449 | 0.0416–0.0482 |
 | Precision@10% | 0.0871 | 0.0719–0.1031 |
 
-These intervals do **not** capture future distribution shift, seller clustering, model-training variability, or uncertainty for an individual prediction. Validation and test results have been viewed during development, so this is not a new untouched holdout estimate.
+The published intervals quantify order-level sampling variability of performance metrics. Future distribution shift, seller clustering, model-training variability and individual-prediction uncertainty are outside this interval analysis. Validation and test results have been viewed during development, so this is not a new untouched holdout estimate.
 
 ## Reproduce (Windows / PowerShell)
 
@@ -131,7 +131,7 @@ The independent training script reproduces training and validation only; calibra
 
 [Validation documentation](docs/VALIDATION.md) records the tested environment, six automated tests, training and notebook checks, and Streamlit single-order scoring. Metrics are reported by run; the tables above describe the historical development run.
 
-## Next research and engineering steps
+## Extensions beyond the published scope
 
 - Time-point-consistent outcome snapshots and sensitivity analysis for unobserved delivery outcomes
 - Seller-clustered/time-block bootstrap, monitoring temporal drift, and calibration diagnostics

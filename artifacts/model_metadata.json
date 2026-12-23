@@ -1,5 +1,5 @@
 {
-  "project": "AI-Driven Delivery Risk Prediction",
+  "project": "E-commerce Delivery Risk Ranking",
   "target": "late_delivery",
   "population": "Confirmed delivered orders",
   "feature_columns": [

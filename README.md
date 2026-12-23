@@ -1,31 +1,17 @@
-# AI Delivery Risk Intelligence
+# E-commerce Delivery Risk Ranking
 
-**A research and engineering portfolio project for delivery-risk ranking, probability-calibration diagnostics, and operational decision support.**
+Which orders should a team review first when it can examine only a fraction of them? This project uses purchase-time information to rank orders by the risk of missing the estimated delivery date. It combines an XGBoost model with a local Streamlit dashboard for individual orders and CSV batches.
 
 [![Python unit tests](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23324488.svg)](https://doi.org/10.5281/zenodo.23324488)
 
-Developed by [DR-ZohrehKaheh](https://github.com/DR-ZohrehKaheh). Built with Python, pandas, scikit-learn, XGBoost, Streamlit, Altair, and unit tests.
+[Dr Zohreh Kaheh](https://github.com/DR-ZohrehKaheh) · [Evaluation](#results-recorded-in-development) · [Run locally](#run-locally) · [Validation record](docs/VALIDATION.md) · [Citation](#citation-and-doi)
 
-> **Scope of the published version:** historical delivery-risk ranking, calibration diagnostics and a local decision-support demonstration. Live commercial deployment and prospective operational validation are outside this release's scope. Model scores are experimental ranking scores; calibration varies across historical periods, so they should not be interpreted as calibrated real-world delay probabilities.
+In the historical test sample, **8.71%** of the highest-scoring tenth of orders arrived late, compared with **4.81%** across all 12,507 orders. The sample includes only orders with confirmed delivery dates. Calibration changed across time periods. Use the scores to compare orders within a batch. Their accuracy as individual probabilities in live operations remains unverified.
 
 ## Dashboard preview
 
-The screenshots below show an **earlier locally run Streamlit prototype**. They document the local UI; live deployment is outside the published scope. The batch examples use **30 synthetic orders**; risk scores are experimental and are not consistently calibrated across historical periods.
-
-### 1. Single-order prediction
-
-![Single-order delivery risk score shown in the Streamlit prototype](docs/single_order_prediction.jpeg)
-
-### 2. Batch risk assessment
-
-![Batch assessment displaying results for 30 synthetic orders](docs/batch_assessment.jpeg)
-
-### 3. Risk score distribution
-
-![Histogram of experimental risk scores for synthetic orders](docs/risk_distribution.jpeg)
-
-The screenshots were captured during development; wording and arrangement in the current application may differ. For technical details, see [screenshot documentation](docs/README.md).
+The [development screenshots](docs/README.md) show how to score a single order, rank a batch and inspect the distribution of scores. The batch example contains 30 synthetic orders.
 
 ## What it does
 
@@ -50,7 +36,7 @@ Separate retrospective analyses:
   Calibration diagnostics · Test evaluation · Bootstrap performance intervals
 ```
 
-The published dashboard is a **local research demonstration**; public application hosting is outside this release's scope. Its Python model must be regenerated from the licensed input data before launch.
+Train the model from the separately downloaded Olist data before launching the dashboard.
 
 ## Data and ethics
 
@@ -76,7 +62,7 @@ Retrospective test: **12,507** confirmed delivered orders; **4.81%** observed la
 | Original XGBoost | 0.6917 | 0.0854 | **0.0449** | 0.0871 | 1.8132 |
 | Sigmoid-calibrated XGBoost | 0.6917 | 0.0854 | 0.0478 | 0.0871 | 1.8132 |
 
-Calibration lowered validation Brier error but increased retrospective-test Brier error. Accordingly the dashboard exposes an **experimental risk score**, not a calibrated probability.
+Sigmoid calibration reduced the Brier score on the validation period. In the later test period it increased the Brier score from 0.0449 to 0.0478. Precision in the highest-scoring tenth stayed at 8.71%.
 
 Approximate 95% order-level percentile-bootstrap intervals (1,000 resamples on the retrospective test):
 
@@ -89,9 +75,9 @@ Approximate 95% order-level percentile-bootstrap intervals (1,000 resamples on t
 
 The published intervals quantify order-level sampling variability of performance metrics. Future distribution shift, seller clustering, model-training variability and individual-prediction uncertainty are outside this interval analysis. Validation and test results have been viewed during development, so this is not a new untouched holdout estimate.
 
-## Reproduce (Windows / PowerShell)
+## Run locally
 
-Requires Python 3.12. Download the Olist data from Kaggle, then place the following CSV files under `data/raw/`: `olist_orders_dataset.csv`, `olist_customers_dataset.csv`, and `olist_order_items_dataset.csv`.
+These commands use PowerShell on Windows and Python 3.12. Download the Olist data from Kaggle, then place the following CSV files under `data/raw/`: `olist_orders_dataset.csv`, `olist_customers_dataset.csv`, and `olist_order_items_dataset.csv`.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -129,35 +115,17 @@ The independent training script reproduces training and validation only; calibra
 
 ## Current verification
 
-[Validation documentation](docs/VALIDATION.md) records the tested environment, six automated tests, training and notebook checks, and Streamlit single-order scoring. Metrics are reported by run; the tables above describe the historical development run.
-
-## Extensions beyond the published scope
-
-- Time-point-consistent outcome snapshots and sensitivity analysis for unobserved delivery outcomes
-- Seller-clustered/time-block bootstrap, monitoring temporal drift, and calibration diagnostics
-- Automated integration tests with licensed data, model cards, and independent prospective validation
-- A genuinely prospective study before any operational deployment
+The [validation record](docs/VALIDATION.md) covers six unit tests, notebook execution, training and single-order scoring. The development run reported above yielded a test ROC-AUC of 0.6917. A later run yielded 0.6903. The difference remains unexplained. The tests run without the raw Olist data, while reproducing the model requires all three CSV files.
 
 ## Citation and DOI
 
-Version **0.1.0** is preserved in [Zenodo](https://zenodo.org/records/23324488) and corresponds to the [GitHub release](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/releases/tag/v0.1.0).
+Cite [version 0.1.0 on Zenodo](https://doi.org/10.5281/zenodo.23324488) for the archived results. The [GitHub release](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/releases/tag/v0.1.0) points to commit `da5ce57`. For later changes, include the commit you used.
 
-- **Version DOI:** [10.5281/zenodo.23324488](https://doi.org/10.5281/zenodo.23324488) — cite this for the specific archived software and results.
-- **Concept DOI:** [10.5281/zenodo.23324487](https://doi.org/10.5281/zenodo.23324487) — identifies the software across its archived versions and resolves to the latest version.
-
-> Kaheh, Z. (2026). *AI Delivery Risk Intelligence: E-commerce Delivery Risk Ranking and Uncertainty Analysis* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23324488
-
-Use GitHub's **Cite this repository** button, [CITATION.cff](CITATION.cff), or [CITATION.bib](CITATION.bib) to copy a software citation. Please cite the version you actually consulted.
-
-The archive preserves release commit `da5ce573d88e74f19db96f6b37926faff6fd82ef`. Citation metadata were added to `main` after DOI registration; the archived release remains unchanged. See [archiving details](docs/ARCHIVING.md).
-
-Citation does not grant reuse permission; see [RIGHTS.md](RIGHTS.md). This software citation is separate from attribution of the [original Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), whose licence restrictions also apply.
+[Software citation](CITATION.cff) · [BibTeX](CITATION.bib) · [All versions](https://doi.org/10.5281/zenodo.23324487) · [Archive checksums](docs/ARCHIVING.md)
 
 ## Permissions for source code
 
-Copyright © 2026 Zohreh Kaheh. The repository is public for technical review and scholarly citation; **no general software reuse licence is granted**. Uses requiring the rights holder's permission must be authorised separately, subject to applicable law and platform terms. See [RIGHTS.md](RIGHTS.md) for the full rights statement and permission requests. Citation does not itself grant reuse permission.
-
-The Olist dataset's CC BY-NC-SA 4.0 terms are separate from the source-code rights. Raw data and generated model binaries are excluded.
+Copyright © 2026 Zohreh Kaheh. The code is available for technical review and scholarly citation. No general software reuse licence is granted. See [RIGHTS.md](RIGHTS.md) for permissions. The [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) has separate terms and requires its own attribution.
 
 ## Documentation
 

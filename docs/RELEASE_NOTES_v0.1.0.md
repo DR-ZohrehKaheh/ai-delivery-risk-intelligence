@@ -1,8 +1,8 @@
-# Release notes: v0.1.0 — Research portfolio prototype
+# E-commerce Delivery Risk Ranking v0.1.0
 
 ## Overview
 
-First public source-code release of **AI Delivery Risk Intelligence**, a reproducible research prototype for modeling historical e-commerce delivery risk and prioritizing orders for review.
+This release trains an XGBoost model on historical Olist orders and uses a Streamlit dashboard to rank orders for review.
 
 ## Included
 
@@ -33,7 +33,7 @@ Published as [GitHub release v0.1.0](https://github.com/DR-ZohrehKaheh/ai-delive
 - Version DOI: https://doi.org/10.5281/zenodo.23324488
 - Concept DOI: https://doi.org/10.5281/zenodo.23324487
 - Citation files on the default branch: [CITATION.cff](../CITATION.cff) and [CITATION.bib](../CITATION.bib)
-- Archive provenance and future-version instructions: [ARCHIVING.md](ARCHIVING.md)
+- Archive contents and checksums: [ARCHIVING.md](ARCHIVING.md)
 
 ## Rights
 

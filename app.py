@@ -9,7 +9,7 @@ import streamlit as st
 
 from src.input_validation import BRAZIL_STATES, REQUIRED_COLUMNS, validate_batch, spreadsheet_safe_csv
 
-st.set_page_config(page_title="AI Delivery Risk Intelligence", page_icon="📦", layout="wide")
+st.set_page_config(page_title="E-commerce Delivery Risk Ranking", page_icon="📦", layout="wide")
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "artifacts" / "xgboost_reproduced.joblib"
 
@@ -20,11 +20,11 @@ def load_model(path: str):
     return joblib.load(path)
 
 
-st.title("AI Delivery Risk Intelligence")
-st.caption("Historical e-commerce delivery-delay ranking | Research portfolio prototype")
+st.title("E-commerce Delivery Risk Ranking")
+st.caption("Rank individual orders or a CSV batch using purchase-time information.")
 st.warning(
-    "Research demonstration only. Historical Olist data; confirmed delivered orders only. "
-    "Model scores are not reliably calibrated and are not validated for live operations."
+    "The model was evaluated on historical Olist orders with confirmed delivery. "
+    "Scores rank orders within a batch. Calibration varies over time, and live performance is unverified."
 )
 
 if not MODEL_PATH.is_file():

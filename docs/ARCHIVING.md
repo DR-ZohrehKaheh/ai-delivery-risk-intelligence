@@ -2,9 +2,9 @@
 
 ## Published release
 
-- Software: AI Delivery Risk Intelligence
+- Software citation in [CITATION.cff](../CITATION.cff)
 - Author: Zohreh Kaheh
-- Release: [v0.1.0 — Research Portfolio Prototype](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/releases/tag/v0.1.0)
+- Release: [v0.1.0](https://github.com/DR-ZohrehKaheh/ai-delivery-risk-intelligence/releases/tag/v0.1.0)
 - Publication date: 2026-10-12
 - Archived Git commit: `da5ce573d88e74f19db96f6b37926faff6fd82ef`
 - Zenodo record: https://zenodo.org/records/23324488
@@ -25,14 +25,8 @@ The ZIP contains exactly the 25 tracked files at the release commit. Every file 
 
 The checks cover the source snapshot and dataset-independent tests. They do not independently reproduce the historical Olist training or validate the model for operational deployment.
 
-## Rights and future archiving
+## Citation and rights
 
-The maintainer approved public availability for technical review and scholarly citation without a general software reuse licence. The archive uses the custom rights statement **All rights reserved — no general software reuse licence**; see [RIGHTS.md](../RIGHTS.md). No open-source software licence was assigned. The excluded Olist dataset retains its separate licence.
+The [software citation](../CITATION.cff) preserves the registered title and author. The archived ZIP predates the DOI metadata on the default branch. For later changes, cite the source commit alongside the DOI.
 
-This release was deposited manually in the maintainer's existing Zenodo account so that the custom rights could be set before publication. Automatic GitHub archiving is disabled for this repository to prevent a default licence from being assigned. Keep it disabled unless an explicitly approved rights configuration has been verified.
-
-For future releases, use **New version** on the existing Zenodo record rather than creating a separate deposit. Verify the files, author, version and rights before publishing; then update the version DOI in the citation files. The concept DOI remains the same.
-
-## Citation metadata updates
-
-The DOI was registered after the source release was published. `CITATION.cff`, `CITATION.bib` and the README on `main` now cite that archived version. The release tag and archive were not rewritten to add post-publication citation metadata.
+The archive uses the custom statement **All rights reserved — no general software reuse licence**. See [RIGHTS.md](../RIGHTS.md) for the terms of access. The Olist dataset retains its own licence.

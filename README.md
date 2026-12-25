@@ -123,7 +123,7 @@ The independent training script reproduces training and validation only; calibra
 
 ## Current verification
 
-The [validation record](docs/VALIDATION.md) covers six unit tests, notebook execution, training and single-order scoring. The development run reported above yielded a test ROC-AUC of 0.6917. A later run yielded 0.6903. The difference remains unexplained. The tests run without the raw Olist data, while reproducing the model requires all three CSV files.
+The [validation record](docs/VALIDATION.md) covers six unit tests, notebook execution, training and single-order scoring. The development run reported above yielded a test ROC-AUC of 0.6917. A later run yielded 0.6903. A [repeatability check](docs/VALIDATION.md#repeatability-check) reproduced the same scores across two fits in one environment. Changing the worker count affected scores in that check. The cause of the earlier difference remains unresolved. The tests run without the raw Olist data, while reproducing the model requires all three CSV files.
 
 ## Citation and DOI
 

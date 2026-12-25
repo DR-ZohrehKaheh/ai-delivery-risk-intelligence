@@ -11,7 +11,15 @@ In the historical test sample, **8.71%** of the highest-scoring tenth of orders 
 
 ## Dashboard preview
 
-The [development screenshots](docs/README.md) show how to score a single order, rank a batch and inspect the distribution of scores. The batch example contains 30 synthetic orders.
+The highest-scoring **10% of orders contained 18.1% of all late deliveries** in the [historical test](artifacts/test_results.csv). This is recall at a review capacity of 10%. It does not measure delays prevented by intervention.
+
+![Batch review dashboard showing three priority orders from 30 synthetic rows](docs/batch-preview.svg)
+
+[Inspect this batch](docs/README.md) · [Download the synthetic input](docs/synthetic-orders.csv)
+
+The chart summarises output from the current scoring workflow on synthetic inputs. The historical evaluation above used a separate sample.
+
+The [earlier development screenshots](docs/README.md) show how to score a single order, rank a batch and inspect the distribution of scores. The batch example contains 30 synthetic orders.
 
 ## What it does
 
